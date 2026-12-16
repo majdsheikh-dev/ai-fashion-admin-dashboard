@@ -20,7 +20,7 @@
 
 ## Current guard
 
-`DASHBOARD_DATA_MODE` defaults to `disabled`. Only `development` and `test` can accept `mock`, which enables the local synthetic Overview, Users and Wardrobes previews. No real mode is accepted. Authentication and authorization remain separate backend responsibilities.
+`DASHBOARD_DATA_MODE` defaults to `disabled`. Only `development` and `test` can accept `mock`, which enables the local synthetic Overview, Users, Wardrobes and Operations previews. No real mode is accepted. Authentication and authorization remain separate backend responsibilities.
 
 ## PROPOSED Overview operations
 
@@ -96,3 +96,29 @@ Use [strict schemas](../src/features/wardrobes/contracts.ts) as proposals for re
 Verify [resource permissions](AUTHORIZATION.md#proposed-wardrobe-permissions) for every read and change. In one transaction check the expected versions, transition, immutable fields, dependency graph, active references and uniqueness before committing and incrementing versions. Signal stale versions with a conflict and require reload. Bind an idempotency key to actor, operation, scoped resource and body digest. Return the original result for an identical replay and reject key reuse with a different payload. Never blindly retry an ambiguous write.
 
 Record restricted audit events with actor, scope, operation, target, time, change in version, outcome and correlation ID. Require minimized projections, safe query binding, bounded requests, denial monitoring, CSRF defenses and [separate image access](SECURITY.md#garment-metadata-and-images). Decide retention, consent, redaction and audit policy before collecting any genuine review reason.
+
+## PROPOSED operations
+
+All paths below are relative to /api/admin. None is implemented. An authenticated Node.js backend must own provider calls and changes.
+
+| Method and path                 | Request                                      | Response                                                                |
+| ------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| GET weather/metrics             | days in 7, 14, 30                            | UTC cutoff, daily date, total, failures at most total, nullable mean ms |
+| GET weather/requests            | bounded recent limit                         | UTC time, allowlisted outcome, nullable duration                        |
+| GET weather/configuration       | scoped service                               | configured and connected flags only                                     |
+| GET feedback                    | list request                                 | scoped page of case summaries                                           |
+| GET feedback/:id                | fb_ plus eight lowercase hex characters      | case, nullable description, permitted activity and notes                |
+| PATCH feedback/:id/status       | version, allowed transition                  | updated case                                                            |
+| PATCH feedback/:id/priority     | version, priority                            | updated case                                                            |
+| POST feedback/:id/notes         | version, bounded staff text                  | updated case                                                            |
+| PUT feedback/:id/response-draft | version, bounded response text               | updated case                                                            |
+| GET notifications               | list request                                 | scoped page of notice summaries                                         |
+| GET notifications/:id           | nt_ plus eight lowercase hex characters      | permitted notification detail                                           |
+| POST notifications              | validated draft                              | new draft and version                                                   |
+| PATCH notifications/:id         | version and draft                            | updated draft                                                           |
+| POST notifications/:id/schedule | version and approved audience/time reference | updated schedule status                                                 |
+| POST notifications/:id/cancel   | version                                      | updated cancellation status                                             |
+
+Summaries contain ID, title or subject, category, status, UTC timestamps and priority or provisional audience. A page has rows, filtered total and unfiltered authorized counts by status. Page starts at 1 and is capped at 10,000. Sizes are 10, 20 and 50. Search allows 64 letters, numbers, spaces, apostrophes, underscores or hyphens. Status, category and case priority use exact enum values or All. Created window is All or 7/30 days before the snapshot. Sort by title, category, status or created in asc or desc order with ascending ID ties. Reject unknown fields and bind parameters. Minimize actual server projections beyond the synthetic DTOs.
+
+See [weather](WEATHER_MANAGEMENT.md), [case rules](FEEDBACK_AND_COMPLAINTS.md) and [draft fields](NOTIFICATION_MANAGEMENT.md). Require valid UTC and positive versions, immutable IDs and transactional compare-and-set. Validate scheduling against server time and approved policy. Bind idempotency keys to principal, target, operation and payload digest. Replay identical results and reject incompatible reuse. Distinguish invalid, denied, missing, conflict, unavailable, throttled and cancelled outcomes without exposing internals. Audit actor, scope, target, timestamp, outcome, version and correlation ID. Require [granular authorization](AUTHORIZATION.md) on every operation.

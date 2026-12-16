@@ -2,6 +2,10 @@
 
 Phase 01 established the independently runnable foundation. Phase 02 added the [design system](DESIGN_SYSTEM.md), synthetic component showcase and browser tests. Phase 03 added [dashboard navigation](NAVIGATION.md) and 15 development placeholders. Phase 04 added [authentication previews](AUTHENTICATION.md) and [PROPOSED roles](AUTHORIZATION.md). Phase 05 added a development-only [Overview](DASHBOARD_OVERVIEW.md) and [data layer](DATA_ARCHITECTURE.md). Phase 06 added opt-in [user list and detail previews](USER_MANAGEMENT.md) and [reusable tables](DATA_TABLE.md). Phase 07 adds [garment metadata](WARDROBE_MANAGEMENT.md), [provisional labels](FASHION_TAXONOMY.md) and [classification review](CLASSIFICATION_REVIEW.md) in development. Confirm the label mapping and version policy with mobile and AI teams before integration. Agree on a separate image access policy and resolve outstanding browser diagnostics. Review status transitions, resource scope and API pagination before integration. Confirm metrics, provider boundaries and cache isolation before real integration. Stop for architecture, accessibility and security review. Each later phase needs an explicit scope and a separate review.
 
+## Current order
+
+Phases 01–07 and Git setup are accepted. Phase 08 remains incomplete and postponed until the actual models and input/output contracts arrive. Virtual Try-On remains under development elsewhere. Phase 09 is an accepted development milestone with local weather monitoring, complaint handling and notification previews. No AI placeholder or model interface changes. Await owner review before further phases.
+
 ## Sequence
 
 1. While the mobile frontend is being completed separately, review the shell, follow the [approved repository boundaries](GIT_WORKFLOW.md) and plan screen-reader, zoom and physical device checks across browsers. Track [nonce-based CSP](SECURITY.md) before protected access.

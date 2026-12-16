@@ -51,3 +51,11 @@ The broad classification row above needs separate grants. No role mapping is app
 | `garment-images:read` | Obtain separately authorized temporary access to one image for a specific purpose |
 
 Require list and review permissions for the queue, read and review for decisions, and an additional correct grant for corrections. Evaluate catalog permissions separately. Neither account access nor metadata review implies image access. Recheck scope inside each write transaction and record outcomes. The preview implements no grants. See [security requirements](SECURITY.md).
+
+## PROPOSED operations grants
+
+- Weather uses weather:metrics, weather:requests and weather:configuration for distinct read projections.
+- Cases use feedback:list, feedback:read, feedback:status, feedback:priority, feedback:notes:read, feedback:notes:create and feedback:response-draft. Enforce tenant, active assignment and purpose per record. Staff notes must never enter a user-facing projection. Drafting confers no sending rights.
+- Notifications use notifications:list, notifications:read, notifications:create, notifications:edit, notifications:schedule and notifications:cancel. Check audience scope and individual resource access independently. Reserve approval and dispatch for separate authorities with audited limits.
+
+All grants remain unimplemented. Reject unknown operations and prevent privilege changes through DTO fields.

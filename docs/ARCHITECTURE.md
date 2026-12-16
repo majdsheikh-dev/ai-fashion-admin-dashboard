@@ -73,3 +73,9 @@ Backend ownership, data shapes, transport, permission model, session lifecycle, 
 Explicit Wardrobes development pages share a server view that renders disabled guidance unless mock mode is configured. Only the mock extension exposes the item page. Its parameter list, syntax check and fixture membership guard exclude unknown records. The catch-all omits Wardrobes. Keep real identifiers out of static route enumeration.
 
 The preview layout retains DashboardShell and mounts feature boundaries only under the server's mock decision. Each boundary provides data only inside its own path. A scenario change replaces its QueryClient and adapter. The directory and queue have separate request state and share one catalog and record set. Users keeps its own request state across details. No dashboard state wraps authentication. See [data flow](DATA_ARCHITECTURE.md), [taxonomy ownership](FASHION_TAXONOMY.md) and [image privacy](SECURITY.md).
+
+## Phase 09
+
+Three explicit page.dev.tsx entries delegate to a shared server guard. The catch-all excludes each path in both enumeration and resolution. A disabled page mounts no mock provider. Production excludes the development extension entirely. The existing shell owns navigation. Dialog details avoid exposing case IDs in URLs and preserve list controls. Unregistered descendants return 404.
+
+The weather, feedback and notifications domain files own their allowlists. Operations contracts combine the two editable record types. Components receive adapters through a scenario-specific composition root. Fixtures and simulated delays stay under src/mocks/operations. No service credential or browser location API is involved. Phase 08 remains deferred.
