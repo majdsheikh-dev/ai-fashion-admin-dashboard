@@ -4,7 +4,7 @@
 
 Choose 7, 14 or 30 complete UTC days ending just before December 1, 2026. Each date has total requests, failed requests and an optional synthetic mean latency in milliseconds. Successful requests equal total minus failures. Success rate divides the sum of successes by total traffic. Latency weights daily means by daily traffic. Missing measurements suppress the aggregate mean. A period without records displays an empty state.
 
-The chart and Daily data table cover the selected range. Recent requests is a separate eight-row sample at the snapshot boundary. It shows UTC times, outcomes and optional latency. Safe failure labels are Timeout, Unavailable and Invalid response. Never infer service health from this sample.
+The outcome bar uses the same successful and failed counts as its numeric labels. The volume chart and Daily data table cover the selected range. Recent requests is a separate eight-row sample at the snapshot boundary. It shows UTC times, outcomes and optional latency. Safe failure labels are Timeout, Unavailable and Invalid response. Never infer service health from this sample.
 
 Refresh re-reads the snapshot. Slow waits four seconds per read. Empty removes both collections. Partial removes latency. Provider failure fails the first read and Try again recovers. Switching scenarios creates a new client and cancels abandoned reads.
 

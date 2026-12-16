@@ -1,6 +1,8 @@
 # Changelog
 
-## Phase 09 · Unreleased
+## Phase 09 · Accepted development milestone
+
+- [Final review](PHASE_09_FINAL_REVIEW.md) covers readable UTC times, accessible status tones, mobile dialog actions and weather outcomes. Phase 08 remains deferred. No release tag or deployment.
 
 - Added development-only weather monitoring, support cases and notification previews with cancellable reads and local, versioned decisions.
 - Extended runtime validation, accessibility, browser and production isolation checks. [Screenshots](screenshots/phase-09/) contain synthetic examples.
