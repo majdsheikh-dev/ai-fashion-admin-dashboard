@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { readableUtc, utcMinute } from "./utc";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,16 @@ import { priority, transitions, change } from "../feedback/domain";
 import { audience, categories, draft } from "../notifications/domain";
 import { type Provider, type Row, type Command, Conflict, errorText } from "./contracts";
 import { detailQuery, mutation } from "./queries";
+function Actions({ children }: { children?: ReactNode }) {
+  return (
+    <footer className="sticky -bottom-4 z-10 -mx-4 flex flex-wrap items-center justify-end gap-2 border-t bg-popover px-4 py-3 [&_button]:max-sm:px-2">
+      <Dialog.Close asChild>
+        <Button variant="outline">Close</Button>
+      </Dialog.Close>
+      {children}
+    </footer>
+  );
+}
 type Submit = (edit: Command["edit"]) => void;
 function Choice({
   label,
@@ -51,7 +62,7 @@ function Case({ row: r, submit }: { row: Extract<Row, { kind: "feedback" }>; sub
       <details>
         <summary className="cursor-pointer">Activity and private notes</summary>
         {r.history.map((h) => (
-          <p key={h}>{h}</p>
+          <p key={h}>{h.replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z/, readableUtc)}</p>
         ))}
         <h3>Internal only</h3>
         {r.notes.map((n, i) => (
@@ -99,9 +110,14 @@ function Case({ row: r, submit }: { row: Extract<Row, { kind: "feedback" }>; sub
       {!parsed.success && (
         <p>Enter 3–500 plain-text characters on one line without angle brackets.</p>
       )}
-      <Button disabled={!parsed.success} onClick={() => parsed.success && submit(parsed.data)}>
-        Confirm {action.toLowerCase()}
-      </Button>
+      <Actions>
+        <Button
+          disabled={!parsed.success}
+          onClick={() => parsed.success && submit(parsed.data)}
+        >
+          Confirm {action.toLowerCase()}
+        </Button>
+      </Actions>
     </>
   );
 }
@@ -122,7 +138,7 @@ function Notice({
     message,
     category,
     audience: group,
-    time: time ? time + ":00Z" : null,
+    time: utcMinute(time),
   });
   const editable = !r || r.status === "Draft";
   const unchanged =
@@ -153,10 +169,16 @@ function Notice({
           />
           <label>
             Schedule UTC (optional)
-            <Input type="datetime-local" value={time} onChange={(e) => date(e.target.value)} />
+            <Input
+              className="max-w-full"
+              type="datetime-local"
+              value={time}
+              onChange={(e) => date(e.target.value)}
+            />
           </label>
           <p>
-            Choose a time after Dec 1, 2026 00:00 UTC and before 2028. Save before scheduling.
+            Fixed preview clock · After 01 Dec 2026, 00:00 UTC and before 2028. Save before
+            scheduling.
           </p>
           {!parsed.success && (
             <p className="text-muted-foreground">
@@ -173,22 +195,30 @@ function Notice({
         <h3 className="text-xs">Mobile preview · {group}</h3>
         <p className="mt-2 font-semibold">{title || "Your title"}</p>
         <p>{message || "Your message"}</p>
-        {time && <p className="mt-2 text-xs">{time} UTC</p>}
+        {time && (
+          <p className="mt-2 text-xs" aria-live="polite">
+            {readableUtc(time + ":00Z")}
+          </p>
+        )}
       </section>
-      {editable && (
-        <Button
-          disabled={!parsed.success || unchanged}
-          onClick={() => parsed.success && submit({ action: "Save draft", value: parsed.data })}
-        >
-          Save draft
-        </Button>
-      )}
-      {unchanged && r.time && editable && (
-        <Button onClick={() => submit({ action: "Schedule" })}>Schedule preview</Button>
-      )}
-      {r?.status === "Scheduled preview" && (
-        <Button onClick={() => submit({ action: "Cancel schedule" })}>Cancel schedule</Button>
-      )}
+      <Actions>
+        {editable && (
+          <Button
+            disabled={!parsed.success || unchanged}
+            onClick={() =>
+              parsed.success && submit({ action: "Save draft", value: parsed.data })
+            }
+          >
+            Save draft
+          </Button>
+        )}
+        {unchanged && r.time && editable && (
+          <Button onClick={() => submit({ action: "Schedule" })}>Schedule preview</Button>
+        )}
+        {r?.status === "Scheduled preview" && (
+          <Button onClick={() => submit({ action: "Cancel schedule" })}>Cancel schedule</Button>
+        )}
+      </Actions>
     </>
   );
 }
@@ -201,6 +231,24 @@ export function Details({
   id: string;
   close: (r?: Row) => void;
 }) {
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const box = content.current;
+    if (!viewport || !box) return;
+    function resize() {
+      if (!viewport || !box) return;
+      box.style.top = viewport.offsetTop + viewport.height / 2 + "px";
+      box.style.maxHeight = Math.max(1, viewport.height - 24) + "px";
+    }
+    resize();
+    viewport.addEventListener("resize", resize);
+    viewport.addEventListener("scroll", resize);
+    return () => {
+      viewport.removeEventListener("resize", resize);
+      viewport.removeEventListener("scroll", resize);
+    };
+  }, []);
   const [trigger] = useState(() => document.activeElement);
   const fresh = id === "new",
     q = useQuery({ ...detailQuery(p, id), enabled: !fresh }),
@@ -209,7 +257,7 @@ export function Details({
     lock = useRef(false);
   const [confirm, set] = useState<Command["edit"] | null>(null);
   function submit(edit: Command["edit"]) {
-    if (lock.current) return;
+    if (lock.current || m.error instanceof Conflict) return;
     if (!confirm && ["Schedule", "Cancel schedule"].includes(edit.action)) {
       set(edit);
       return;
@@ -235,13 +283,14 @@ export function Details({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-scrim" />
         <Dialog.Content
+          ref={content}
           onCloseAutoFocus={(event) => {
             if (trigger instanceof HTMLElement && trigger.isConnected) {
               event.preventDefault();
               trigger.focus();
             }
           }}
-          className="fixed inset-x-3 top-1/2 z-50 mx-auto max-h-[92dvh] max-w-lg -translate-y-1/2 space-y-3 overflow-auto rounded-xl border bg-popover p-5 text-sm wrap-anywhere shadow-lg"
+          className="fixed inset-x-3 top-1/2 z-50 mx-auto max-h-[92dvh] max-w-lg -translate-y-1/2 space-y-3 overflow-auto overscroll-contain scroll-pb-24 rounded-xl border bg-popover p-4 text-sm wrap-anywhere shadow-lg"
         >
           <Dialog.Title className="text-lg font-semibold">
             {fresh ? "New notification" : (r?.title ?? "Record details")}
@@ -255,34 +304,41 @@ export function Details({
                 {r.id} · {r.category} · {r.status} {r.kind === "feedback" && "· " + r.priority}
               </p>
               <p className="text-xs">
-                Created {r.created} · Updated {r.updated}
+                Created {readableUtc(r.created)} · Updated {readableUtc(r.updated)}
               </p>
             </div>
           )}
-          <fieldset
-            disabled={m.isPending || m.error instanceof Conflict}
-            className="grid min-w-0 gap-3"
-          >
-            {confirm ? (
+          <fieldset disabled={m.isPending} className="grid min-w-0 gap-3">
+            {m.error instanceof Conflict ? (
+              <Actions />
+            ) : confirm ? (
               <>
                 <p>
                   Confirm {confirm.action.toLowerCase()} for{" "}
                   {r?.kind === "notifications" && r.audience} at{" "}
-                  {r?.kind === "notifications" && r.time}?
+                  {r?.kind === "notifications" && r.time && readableUtc(r.time)}?
                 </p>
-                <Button onClick={() => submit(confirm)}>
-                  Confirm {confirm.action.toLowerCase()}
-                </Button>
-                <Button variant="outline" onClick={() => set(null)}>
-                  Back
-                </Button>
+                <Actions>
+                  <Button onClick={() => submit(confirm)}>
+                    Confirm {confirm.action.toLowerCase()}
+                  </Button>
+                  <Button variant="outline" onClick={() => set(null)}>
+                    Back
+                  </Button>
+                </Actions>
               </>
             ) : fresh ? (
               <Notice row={undefined} submit={submit} />
             ) : q.isError ? (
-              <p role="alert">Record unavailable</p>
+              <>
+                <p role="alert">Record unavailable</p>
+                <Actions />
+              </>
             ) : !r ? (
-              <p role="status">Loading detail…</p>
+              <>
+                <p role="status">Loading detail…</p>
+                <Actions />
+              </>
             ) : r.kind === "feedback" ? (
               <Case row={r} submit={submit} />
             ) : (
@@ -291,9 +347,6 @@ export function Details({
           </fieldset>
           {m.isError && <p role="alert">{errorText(m.error)}</p>}
           {m.isPending && <p role="status">Saving…</p>}
-          <Button variant="outline" disabled={m.isPending} onClick={() => close()}>
-            Close
-          </Button>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

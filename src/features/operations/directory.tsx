@@ -19,6 +19,15 @@ import { initial, request, type Row, type Provider, type Request } from "./contr
 import { listQuery } from "./queries";
 import { Details } from "./details";
 const subscribe = () => () => {};
+const tones = {
+  Open: "info",
+  "In review": "warning",
+  Resolved: "success",
+  Closed: "neutral",
+  Draft: "accent",
+  "Scheduled preview": "info",
+  "Cancelled preview": "neutral",
+} as const;
 const empty: Row[] = [];
 export function Directory({ provider: p }: { provider: Provider }) {
   // The shell can hydrate before the controlled search field.
@@ -69,12 +78,7 @@ export function Directory({ provider: p }: { provider: Provider }) {
         id: "status",
         label: "Status",
         sortBy: "status",
-        cell: (r) => (
-          <StatusBadge
-            label={r.status}
-            tone={["Open", "Draft"].includes(r.status) ? "accent" : "success"}
-          />
-        ),
+        cell: (r) => <StatusBadge label={r.status} tone={tones[r.status]} />,
       },
       { id: "category", label: "Category", sortBy: "category", cell: (r) => r.category },
       {
@@ -151,7 +155,11 @@ export function Directory({ provider: p }: { provider: Provider }) {
         onSort={(sort) => update({ sort })}
         toolbar={(visibility) => (
           <>
-            <fieldset disabled={!ready} aria-label="Record controls" className="min-w-0">
+            <fieldset
+              disabled={!ready}
+              aria-label="Record controls"
+              className="min-w-0 max-sm:[&_select]:flex-[1_1_7rem] max-sm:[&_input]:w-full max-sm:[&_label]:basis-full"
+            >
               <DataTableToolbar
                 label="Search records"
                 placeholder="Search title or ID"

@@ -1,3 +1,4 @@
+import { Activity, CircleCheck, CircleX, Percent } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
@@ -52,12 +53,33 @@ export function Weather({ provider }: { provider: WeatherProvider }) {
               Successful: m.success,
               Failed: m.failed,
               "Success rate": m.rate,
-            }).map(([label, value]) => (
-              <MetricCard key={label} label={label} value={value} />
+            }).map(([label, value], i) => (
+              <MetricCard
+                icon={[Activity, CircleCheck, CircleX, Percent][i] ?? Activity}
+                key={label}
+                label={label}
+                value={value}
+              />
             ))}
           </div>
           <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <Card className="min-w-0">
+              <section aria-label="Request outcomes" className="mb-5 border-b pb-4">
+                <h2 className="font-semibold">Request outcomes</h2>
+                <div
+                  className="my-3 flex h-3 overflow-hidden rounded-full bg-danger"
+                  aria-hidden="true"
+                >
+                  <span
+                    className="bg-success"
+                    style={{ width: (100 * m.success) / m.requests + "%" }}
+                  />
+                </div>
+                <div className="flex flex-wrap justify-between gap-2 text-sm">
+                  <span>Successful · {m.success}</span>
+                  <span>Failed · {m.failed}</span>
+                </div>
+              </section>
               <h2 className="font-semibold">Request volume</h2>
               <p className="mb-5 text-sm text-muted-foreground">Mean latency · {m.latency}</p>
               <div aria-hidden="true" className="h-56 text-xs">
