@@ -8,7 +8,7 @@ const btn = (p: Page, name: string) => p.getByRole("button", { name, exact: true
 async function shot(p: Page, name: string, fullPage = false) {
   if (process.env.CAPTURE_OPS === "1" && test.info().project.use.channel === "chrome")
     await p.screenshot({
-      path: "docs/screenshots/phase-09/" + name + ".png",
+      path: "docs/screenshots/phase-09-1/" + name + ".png",
       fullPage,
       animations: "disabled",
     });
@@ -59,6 +59,42 @@ else {
           if (width === 320 || width === 1440) await scan(p);
         }
       });
+  for (const theme of ["light", "dark"])
+    test("mobile dialogs " + theme, async ({ page: p }) => {
+      for (const k of ["feedback", "notifications"]) {
+        await p.setViewportSize({ width: 1280, height: 940 });
+        await visit(p, k);
+        await p.getByRole("radio", { name: theme }).check();
+        const trigger = btn(p, k === "feedback" ? "Saved outfits disappear · 1" : "New draft");
+        await trigger.press("Enter");
+        const dialog = p.getByRole("dialog");
+        await expect(btn(p, k === "feedback" ? "Confirm status" : "Save draft")).toBeVisible();
+        if (k === "notifications") {
+          await p.getByLabel("Title", { exact: true }).fill("Seasonal guide");
+          await p.getByLabel("Message", { exact: true }).fill("Explore new outfit ideas.");
+          await p.getByLabel(/Schedule UTC/).fill("2027-03-14T02:30");
+          await expect(dialog).toContainText("14 Mar 2027, 02:30 UTC");
+        }
+        for (const width of [768, 390, 320]) {
+          await p.setViewportSize({ width, height: width === 320 ? 420 : 800 });
+          await expect
+            .poll(() => dialog.evaluate((el) => el.scrollWidth - el.clientWidth))
+            .toBeLessThanOrEqual(1);
+          await btn(p, "Close").focus();
+          await expect(btn(p, "Close")).toBeInViewport();
+          await p.keyboard.press("Tab");
+          await expect(
+            btn(p, k === "feedback" ? "Confirm status" : "Save draft"),
+          ).toBeFocused();
+          await expect(
+            btn(p, k === "feedback" ? "Confirm status" : "Save draft"),
+          ).toBeInViewport();
+          if (width === 320) await scan(p);
+        }
+        await p.keyboard.press("Escape");
+        await expect(trigger).toBeFocused();
+      }
+    });
   test("weather range, alternative and scenarios", async ({ page: p }) => {
     await visit(p, "weather");
     await p.getByRole("combobox", { name: "Range", exact: true }).selectOption("14");
@@ -139,6 +175,7 @@ else {
     const row = btn(p, "Sample announcement");
     await row.click();
     await btn(p, "Schedule preview").click();
+    await expect(p.getByRole("dialog")).toContainText("03 Jan 2027, 12:30 UTC");
     await shot(p, "schedule");
     await btn(p, "Confirm schedule").click();
     await expect(p.getByText(/Saved locally/)).toContainText("Scheduled preview");

@@ -100,3 +100,33 @@ test("abort delayed read and reject production", async () => {
     Object.assign(process.env, { NODE_ENV: "test" });
   }
 });
+
+test("UTC wall clock survives DST gaps, overlaps and date changes", async () => {
+  const { utcMinute, readableUtc } = await import("../src/features/operations/utc.ts");
+  const old = process.env.TZ;
+  try {
+    for (const zone of ["America/New_York", "Europe/Istanbul", "Pacific/Auckland"]) {
+      process.env.TZ = zone;
+      for (const [input, text] of [
+        ["2027-03-14T02:30", "14 Mar 2027, 02:30 UTC"],
+        ["2027-11-07T01:30", "07 Nov 2027, 01:30 UTC"],
+        ["2027-01-01T00:00", "01 Jan 2027, 00:00 UTC"],
+      ] as const) {
+        const iso = schedule.parse(utcMinute(input));
+        assert.equal(iso, input + ":00Z");
+        assert.equal(readableUtc(iso), text);
+      }
+    }
+  } finally {
+    if (old === undefined) delete process.env.TZ;
+    else process.env.TZ = old;
+  }
+});
+test("outcome denominator and rate reconcile", () => {
+  const m = totals({
+    days: [{ date: "2026-11-30", requests: 20, failed: 3, latency: 100 }],
+    recent: [],
+  });
+  assert.equal(m.rate, "85.0%");
+  assert.equal(m.success + m.failed, 20);
+});
