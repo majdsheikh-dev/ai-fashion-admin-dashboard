@@ -34,6 +34,15 @@ async function checkPage(page: Page, item: Destination) {
     await expect(
       page.getByText(/Wardrobe data disabled|Synthetic data · Wardrobe/),
     ).toBeVisible();
+  } else if (
+    item === modules.weather ||
+    item === modules.feedback ||
+    item === modules.notifications
+  ) {
+    await expect(
+      page.getByText(/Operations data disabled|Synthetic data · Local preview/),
+    ).toBeVisible();
+    await expect(page.getByText("Planned module")).toHaveCount(0);
   } else await expect(page.getByText("Planned module", { exact: true })).toBeVisible();
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(crumbs.locator("li")).toHaveText([

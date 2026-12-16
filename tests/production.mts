@@ -41,6 +41,11 @@ for (const path of [
   "/dashboard/users?scenario=mutation",
   "/dashboard/users/usr_a7c3d914?scenario=normal",
   "/dashboard/users/usr_a7c3d914/extra",
+  ...["weather", "feedback", "notifications"].flatMap((k) =>
+    ["?scenario=normal", "/unknown", "/fb_abc12340", "/nt_abc12340", "/detail/extra"].map(
+      (v) => "/dashboard/" + k + v,
+    ),
+  ),
   "/dashboard/wardrobes?scenario=normal",
   "/dashboard/wardrobes?mode=disabled",
   "/dashboard/wardrobes/items/gmt_8cad31fe",
@@ -81,7 +86,7 @@ test("production client and server bundles exclude overview fixtures and query t
       const source = await readFile(join(folder, file), "utf8");
       assert.doesNotMatch(
         source,
-        /Wardrobe preview unavailable|Wardrobe data disabled|Garment directory|Wardrobe sample|Correct metadata|Failed correction|Review saved|tax_custom|8cad31fe|Ocean blue|Oxford shirt|a7c3d914|User preview only|User data disabled|User directory|Synthetic account suspended|Suspend account|Reactivate account|Mutation failure|@tanstack\/react-table|Synthetic overview failure|Wardrobe labels reviewed|Overview data disabled|Synthetic data · Development preview|Failure then retry|x-preview-render-test|Controlled preview render failure|recharts-wrapper|No QueryClient set|@tanstack\/react-query/,
+        /Operations preview unavailable|Operations data disabled|Saved outfits disappear|Seasonal collection|No observations or forecasts|Cancel schedule|Wardrobe preview unavailable|Wardrobe data disabled|Garment directory|Wardrobe sample|Correct metadata|Failed correction|Review saved|tax_custom|8cad31fe|Ocean blue|Oxford shirt|a7c3d914|User preview only|User data disabled|User directory|Synthetic account suspended|Suspend account|Reactivate account|Mutation failure|@tanstack\/react-table|Synthetic overview failure|Wardrobe labels reviewed|Overview data disabled|Synthetic data · Development preview|Failure then retry|x-preview-render-test|Controlled preview render failure|recharts-wrapper|No QueryClient set|@tanstack\/react-query/,
         file,
       );
     }
