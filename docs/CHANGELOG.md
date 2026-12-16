@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 09 · Unreleased
+
+- Added development-only weather monitoring, support cases and notification previews with cancellable reads and local, versioned decisions.
+- Extended runtime validation, accessibility, browser and production isolation checks. [Screenshots](screenshots/phase-09/) contain synthetic examples.
+- Postponed Phase 08 until actual model contracts arrive.
+
 ## Phase 07.5 · Repository preparation
 
 - Reviewed ignore rules, text normalization and the [private repository plan](GIT_WORKFLOW.md). Recorded the [local audit](GIT_SETUP_REPORT.md). Initialization and upload await approval.
