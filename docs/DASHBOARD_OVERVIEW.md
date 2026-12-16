@@ -1,6 +1,6 @@
 # Dashboard Overview
 
-[Open Overview](http://127.0.0.1:3000/dashboard) in local development. The data source defaults to disabled. [User Management](USER_MANAGEMENT.md) has its own independent sample. [Wardrobes](WARDROBE_MANAGEMENT.md) also uses an independent sample. Twelve modules remain placeholders. No authentication or backend is available.
+[Open Overview](http://127.0.0.1:3000/dashboard) in local development. The data source defaults to disabled. [User Management](USER_MANAGEMENT.md) has its own independent sample. [Wardrobes](WARDROBE_MANAGEMENT.md) also uses an independent sample. Operations previews are also independent. Nine modules remain placeholders. No authentication or backend is available.
 
 ## Enable the local preview
 
