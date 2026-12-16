@@ -4,7 +4,7 @@ Phase 01 established the independently runnable foundation. Phase 02 added the [
 
 ## Current order
 
-Phases 01–07 and Git setup are accepted. Phase 08 remains incomplete and postponed until the actual models and input/output contracts arrive. Virtual Try-On remains under development elsewhere. Phase 09 is an accepted development milestone with local weather monitoring, complaint handling and notification previews. No AI placeholder or model interface changes. Await owner review before further phases.
+Phases 01–07 and Git setup are accepted. Phase 08 remains incomplete and postponed until the actual models and input/output contracts arrive. Virtual Try-On remains under development elsewhere. Phase 09 is an accepted development milestone with local weather monitoring, complaint handling and notification previews. No AI placeholder or model interface changes. Phase 10 adds local analytics and administrative previews for owner review. No live access, backend or database exists.
 
 ## Sequence
 
@@ -28,7 +28,7 @@ Phases 01–07 and Git setup are accepted. Phase 08 remains incomplete and postp
 | 10  | Notifications                   | notifications                        |
 | 11  | Admin Management                | admins                               |
 | 12  | Security Center                 | security                             |
-| 13  | Audit Logs                      | audit-logs                           |
+| 13  | Audit Logs                      | audit                                |
 | 14  | System Health                   | system                               |
 | 15  | Settings                        | settings                             |
 
