@@ -7,6 +7,7 @@ import { TableSelect } from "@/components/data-table/controls";
 import { DataTableLoadingState, DataTableErrorState } from "@/components/data-table/states";
 import { MetricCard } from "@/components/shared/indicators";
 import { readableUtc } from "../operations/utc";
+import { formatCount } from "../administration/format";
 import { Trend, Distribution } from "../administration/charts";
 import { analytics } from "../administration/queries";
 import { csv, metrics, select, source, groups, type AnalyticsProvider } from "./domain";
@@ -26,6 +27,11 @@ export function Analytics({ provider: p }: { provider: AnalyticsProvider }) {
     rows = select(d, group, brief);
   return (
     <>
+      {m.daily.some((row) => typeof row.saved !== "number") && (
+        <p role="status" className="text-sm text-warning">
+          Partial data · Saved outfit counts are unavailable for this period.
+        </p>
+      )}
       <Card className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold">Report builder</h2>
@@ -94,7 +100,7 @@ export function Analytics({ provider: p }: { provider: AnalyticsProvider }) {
                   {source(g)} · {label}
                 </p>
               </div>
-              <strong>{n}</strong>
+              <strong className="tabular-nums">{formatCount(n)}</strong>
             </div>
           ))}
           <Button
@@ -115,12 +121,7 @@ export function Analytics({ provider: p }: { provider: AnalyticsProvider }) {
         {metrics(d)
           .slice(0, 4)
           .map(([, k, label, value]) => (
-            <MetricCard
-              key={k}
-              label={k}
-              value={value.toLocaleString("en-US")}
-              description={label}
-            />
+            <MetricCard key={k} label={k} value={formatCount(value)} description={label} />
           ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -140,19 +141,21 @@ export function Analytics({ provider: p }: { provider: AnalyticsProvider }) {
           />
         ))}
         <Distribution
+          showShare
           title="Wardrobe · Snapshot"
           total={m.items}
           items={m.categories.map((c) => ({ label: c.name, value: c.items }))}
         />
         <Card className="space-y-3 text-sm">
           <h2 className="font-semibold">Sample totals</h2>
-          <p>Overview · {m.registered} accounts all-time</p>
-          <p>Wardrobe · {m.items} stored items at snapshot</p>
+          <p>Overview · {formatCount(m.registered)} accounts all-time</p>
+          <p>Wardrobe · {formatCount(m.items)} stored items at snapshot</p>
           <p className="border-t pt-3">
-            Cases · {d.feedback} general feedback · {d.complaints} complaints
+            Cases · {formatCount(d.feedback)} general feedback · {formatCount(d.complaints)}{" "}
+            complaints
           </p>
           <p>
-            Weather · {d.attempts} attempts · {d.failed} failed
+            Weather · {formatCount(d.attempts)} attempts · {formatCount(d.failed)} failed
           </p>
           <p className="text-muted-foreground">
             Cases and Weather cover the selected {days} days independently.

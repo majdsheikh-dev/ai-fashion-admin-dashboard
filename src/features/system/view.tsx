@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { SectionHeader } from "@/components/shared/headers";
 import { StatusBadge } from "@/components/shared/indicators";
 import { DataTableLoadingState, DataTableErrorState } from "@/components/data-table/states";
+import { formatCount } from "../administration/format";
 import { health } from "../administration/queries";
 import { readableUtc } from "../operations/utc";
 import { capabilities, type HealthProvider } from "./domain";
@@ -35,6 +36,11 @@ export function Health({ provider }: { provider: HealthProvider }) {
           icon={Activity}
           description="Illustrative outcomes and incidents only · No live checks"
         />
+        {!!q.data?.length && q.data.every((r) => r.ms === null) && (
+          <p role="status" className="mb-3 text-sm text-warning">
+            Partial data · Check durations are unavailable.
+          </p>
+        )}
         {q.isError ? (
           <DataTableErrorState title="History unavailable" retry={() => void q.refetch()} />
         ) : !q.data ? (
@@ -51,7 +57,7 @@ export function Health({ provider }: { provider: HealthProvider }) {
                 <strong>{r.component}</strong>
                 <p className="text-muted-foreground">
                   {r.at ? readableUtc(r.at) : "Not observed"} ·{" "}
-                  {r.ms === null ? "Unknown duration" : r.ms + " ms"}
+                  {r.ms === null ? "Unknown duration" : formatCount(r.ms) + " ms"}
                 </p>
               </div>
               <span>

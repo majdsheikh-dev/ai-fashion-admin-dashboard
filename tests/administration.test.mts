@@ -189,3 +189,35 @@ test("production rejects preview providers", () => {
     Object.assign(process.env, { NODE_ENV: "test" });
   }
 });
+
+test("counts and shares preserve missing values, zeros and grouped fields", async () => {
+  const { formatCount, formatShare } = await import("../src/features/administration/format.ts");
+  assert.equal(formatCount(6020), "6,020");
+  assert.equal(formatCount("Unknown"), "Unknown");
+  assert.equal(formatCount(0), "0");
+  assert.equal(formatShare(51400, 149600), "34.4%");
+  assert.equal(formatShare(0, 0), "—");
+  const d = data.parse(await aggregates("Normal").read(7, s));
+  assert.match(csv(d, "Wardrobe", false), /"149,600"/);
+});
+test("self elevation and missing records cannot mutate staff", async () => {
+  const p = directory("admins", "Normal");
+  const before = await p.detail("adm_001", s);
+  await assert.rejects(
+    p.save({ id: "adm_001", version: 1, edit: { action: "Change role", role: "Super Admin" } }),
+  );
+  assert.deepEqual(await p.detail("adm_001", s), before);
+  const missing = directory("admins", "Missing detail");
+  await assert.rejects(missing.detail("adm_003", s));
+  await assert.rejects(missing.save(suspend));
+});
+test("conflict preserves account and successful edits leave independent audit sample intact", async () => {
+  const p = directory("admins", "Version conflict"),
+    log = directory("audit", "Normal");
+  const before = await p.detail("adm_003", s),
+    snapshot = await log.list(initial, s);
+  await assert.rejects(p.save(suspend), Conflict);
+  assert.deepEqual(await p.detail("adm_003", s), before);
+  await p.save(suspend);
+  assert.deepEqual(await log.list(initial, s), snapshot);
+});

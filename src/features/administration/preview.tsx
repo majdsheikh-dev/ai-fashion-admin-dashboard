@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw, FlaskConical } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ export type Props = { kind: Kind | "analytics" | "settings" | "system"; id?: str
 export function Preview(props: Props) {
   const { kind, id } = props;
   const [mode, set] = useState<Scenario>("Normal");
+  const [recovered, setRecovered] = useState(false);
   const options = scenarios.filter((v) => {
     switch (v) {
       case "Missing detail":
@@ -39,32 +40,42 @@ export function Preview(props: Props) {
     }
   });
   return (
-    <div className="space-y-4">
+    <div className="administration-preview space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-accent px-4 py-2 text-sm text-accent-foreground">
         <span className="flex items-center gap-2">
           <FlaskConical size={16} />
-          Synthetic data · Administration
+          Synthetic data · {modules[kind].group}
         </span>
         <label>
           Scenario{" "}
           <select
             className="min-h-9 bg-accent"
             value={mode}
-            onChange={(e) => set(options.find((o) => o === e.target.value) ?? "Normal")}
+            onChange={(e) => {
+              setRecovered(false);
+              set(options.find((o) => o === e.target.value) ?? "Normal");
+            }}
           >
             {options.map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {v === "Provider failure" && recovered ? "Recovered" : v}
+              </option>
             ))}
           </select>
         </label>
       </div>
       <QueryProvider key={kind + mode + id}>
-        <Session {...props} mode={mode} />
+        <Session {...props} mode={mode} setRecovered={setRecovered} />
       </QueryProvider>
     </div>
   );
 }
-function Session({ kind, mode, id }: Props & { mode: Scenario }) {
+function Session({
+  kind,
+  mode,
+  id,
+  setRecovered,
+}: Props & { mode: Scenario; setRecovered: (v: boolean) => void }) {
   const [view] = useState(() => {
     switch (kind) {
       case "settings":
@@ -81,6 +92,12 @@ function Session({ kind, mode, id }: Props & { mode: Scenario }) {
   });
   const c = useQueryClient(),
     busy = useIsFetching();
+  useEffect(() => {
+    if (mode !== "Provider failure") return;
+    return c.getQueryCache().subscribe((event) => {
+      if (event.type === "updated" && event.action.type === "success") setRecovered(true);
+    });
+  }, [c, mode, setRecovered]);
   const descriptions = {
     analytics: "Explore trends and prepare local aggregate reports.",
     admins: "Fictional staff only · Authentication and sessions unavailable.",

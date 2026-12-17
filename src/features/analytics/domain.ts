@@ -1,3 +1,4 @@
+import { formatCount } from "../administration/format.ts";
 import { z } from "zod";
 import { overviewSchema, count } from "../overview/contracts.ts";
 export const period = z.literal([7, 30]);
@@ -81,7 +82,7 @@ export function csv(input: z.infer<typeof data>, group: string, brief: boolean) 
       g,
       k,
       label,
-      n,
+      formatCount(n),
       r.start,
       r.endExclusive,
       d.overview.freshness.asOf,

@@ -40,7 +40,14 @@ export function Inspector({
     });
     return (
       <Button
-        disabled={!c.success || !!denied}
+        variant={
+          edit.action === "Suspend"
+            ? "destructive"
+            : edit.action === "Change role"
+              ? "outline"
+              : "default"
+        }
+        disabled={!c.success || !!denied || q.isFetching}
         onClick={() => {
           if (c.success) {
             m.reset();
@@ -53,7 +60,15 @@ export function Inspector({
     );
   }
   function save(input: Command) {
-    if (lock.current) return;
+    if (
+      lock.current ||
+      denied ||
+      q.isError ||
+      q.isFetching ||
+      m.error instanceof Conflict ||
+      (!fresh && !r)
+    )
+      return;
     lock.current = true;
     m.mutate(input, {
       onSuccess: (saved) => close(saved),
@@ -120,7 +135,9 @@ export function Inspector({
               <p role="status">{denied}</p>
             ) : confirm ? (
               <div role="status">
-                Confirm {confirm.edit.action.toLowerCase()}
+                {confirm.edit.action === "Suspend"
+                  ? "Suspend this administrator"
+                  : "Confirm " + confirm.edit.action.toLowerCase()}
                 {"role" in confirm.edit && " · " + confirm.edit.role}
                 {"alias" in confirm.edit && " · " + confirm.edit.alias}
                 {"note" in confirm.edit && " · " + confirm.edit.note}?
@@ -177,7 +194,13 @@ export function Inspector({
                     >
                       Back
                     </Button>
-                    <Button onClick={() => save(confirm)}>Confirm</Button>
+                    <Button
+                      variant={confirm.edit.action === "Suspend" ? "destructive" : "default"}
+                      disabled={q.isFetching}
+                      onClick={() => save(confirm)}
+                    >
+                      {confirm.edit.action === "Suspend" ? "Confirm suspension" : "Confirm"}
+                    </Button>
                   </>
                 ) : fresh ? (
                   action({ action: "Draft invitation", alias: text, role: role.parse(choice) })

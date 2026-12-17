@@ -21,6 +21,7 @@ import { readableUtc } from "../operations/utc";
 import { Trend, Distribution } from "./charts";
 import { initial, filters, request, type Row, type Request, type Provider } from "./contracts";
 import { list } from "./queries";
+import { formatCount } from "./format";
 import { Inspector } from "./inspector";
 const empty: Row[] = [];
 const labels = {
@@ -136,14 +137,19 @@ export function Directory({ provider: p }: { provider: Provider }) {
     <>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {labels[k].map((label, i) => (
-          <MetricCard className="p-3" key={label} label={label} value={d?.summary[i] ?? "—"} />
+          <MetricCard
+            className="p-3"
+            key={label}
+            label={label}
+            value={formatCount(d?.summary[i] ?? "—")}
+          />
         ))}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="text-muted-foreground">All sample records · Dec 1, 2026 UTC</span>
         {staff && (
           <Button
-            disabled={!d}
+            disabled={!d || q.isError || q.isFetching}
             onClick={() => {
               say("");
               open("new");

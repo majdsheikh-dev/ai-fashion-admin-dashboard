@@ -1,4 +1,5 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
+import { formatCount, formatShare } from "./format";
 import { Card } from "@/components/ui/card";
 export function Trend({
   title,
@@ -29,10 +30,12 @@ export function Trend({
               />
               <YAxis
                 allowDecimals={false}
-                width={34}
+                width={46}
+                tickFormatter={formatCount}
                 tick={{ fill: "var(--muted-foreground)" }}
               />
               <Tooltip
+                formatter={(v) => (typeof v === "number" ? formatCount(v) : String(v))}
                 contentStyle={{ background: "var(--card)" }}
                 itemStyle={{ color: "var(--foreground)" }}
               />
@@ -59,7 +62,7 @@ export function Trend({
             {points.map((p) => (
               <tr key={p.date}>
                 <td>{p.date}</td>
-                <td>{p.value ?? "Unknown"}</td>
+                <td>{formatCount(p.value ?? "Unknown")}</td>
               </tr>
             ))}
           </tbody>
@@ -72,10 +75,12 @@ export function Distribution({
   title,
   items,
   total,
+  showShare = false,
 }: {
   title: string;
   items: { label: string; value: number }[];
   total: number;
+  showShare?: boolean;
 }) {
   return (
     <Card>
@@ -84,7 +89,12 @@ export function Distribution({
         <div key={label} className="mb-2 text-sm">
           <div className="flex justify-between">
             <span>{label}</span>
-            <span className="tabular-nums">{value.toLocaleString("en-US")}</span>
+            <span className="tabular-nums">
+              {formatCount(value)}
+              {showShare && (
+                <span className="text-muted-foreground"> · {formatShare(value, total)}</span>
+              )}
+            </span>
           </div>
           <div className="mt-1 h-1.5 rounded-full bg-muted">
             <div

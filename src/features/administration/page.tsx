@@ -9,10 +9,10 @@ export function Administration(props: Props) {
   const item = modules[props.kind];
   if (serverEnv.DASHBOARD_DATA_MODE !== "mock")
     return (
-      <div className="space-y-4">
+      <div className="administration-preview space-y-4">
         <PageHeader title={item.label} description={item.description} />
         <Card>
-          <SectionHeader title="Administration data disabled" />
+          <SectionHeader title={item.group + " data disabled"} />
           No service connected. Enable mock mode locally and restart the development server to
           see synthetic examples.
         </Card>

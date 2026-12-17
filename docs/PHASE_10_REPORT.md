@@ -1,5 +1,47 @@
 # Phase 10 · Local review
 
+## Phase 10.1 final local review
+
+This pass started from clean local commit `6e2d422759a888ae22270cacbe6c6eb1ce8cb7ca` on `feature/phase-10-system-administration`. Sections 1–39 and 41–46 below record the original Phase 10 milestone. Section 40 lists the current screenshots. The changes in this review are local and uncommitted. No push, merge, tag or deployment was performed.
+
+### Changes
+
+- **Admin Management.** Suspend and Confirm suspension use the existing destructive button in both themes. The prompt names the operation. Role changes use an outline action and still require confirmation. Reactivation and security reviews keep non-destructive styling. Protected accounts expose no change controls. Failed or pending reads block drafting or submitting changes as applicable. Missing detail also refuses edits in the local provider. A conflict preserves the original state and hides resubmission.
+- **Analytics and Reports.** The banner and disabled heading follow the registered Operations group. Counts use en-US grouping in metrics, chart ticks, tooltips, daily tables, distributions, totals, report rows and quoted CSV values. Stored garments display as 149,600 throughout. Wardrobe shares divide by that snapshot total, round to one decimal place and show a dash for an undefined ratio. Zero and unknown remain distinct. Identifiers, UTC dates and raw calculations are unchanged.
+- **Security Center and Audit Logs.** Summary counts use the same formatter. Existing security notes and acknowledgment update the assessment and preserve event facts. Staff edits update the local directory and detail cache. The audit sample remains independent and read-only. No synthetic history was invented. The mobile table scroll hint now has explicit assertions across all three directories.
+- **System Health and Settings.** The partial history state identifies missing durations, while the actual configuration remains disconnected. Analytics similarly identifies missing saved counts. A successful read after Provider failure displays Recovered. Normal and Slow retain their scenario names. Disabled mode has no scenario or action controls. Settings retain their existing theme provider, layout and temporary save behavior.
+- **Visual review.** Darkened only the light preview tokens for muted copy, success, information, warning and danger. Calculated muted text contrast against white increased from 6.07 to 7.20. White text on the existing destructive button has contrast of 5.95 in light and 5.53 in dark. These ratios cover individual color pairs. See section 40 for all 43 reviewed captures, including new dark mobile suspension and partial health views.
+
+### Changed files
+
+- `src/app/globals.css`, `src/features/administration/{charts,directory,inspector,page,preview}.tsx`, new `src/features/administration/format.ts`, `src/features/analytics/{domain.ts,view.tsx}`, `src/features/system/view.tsx` and `src/mocks/administration/provider.ts`.
+- `tests/administration.spec.ts`, `tests/administration.test.mts`, `tests/dashboard.spec.ts` and `tests/production.mts`.
+- This report, [changelog](CHANGELOG.md), [design system](DESIGN_SYSTEM.md), [administrator workflow](ADMIN_MANAGEMENT.md), [analytics guide](ANALYTICS_AND_REPORTS.md) and [screenshots](screenshots/phase-10/).
+
+### Phase 10.1 verification
+
+| Gate                                                  | Result                                                                                                                            |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Focused Chrome run                                    | PASS 8/8 before full regression                                                                                                   |
+| Playwright Chrome                                     | PASS 86/86 mock and 40/40 disabled                                                                                                |
+| Playwright Firefox                                    | PASS 86/86 mock and 40/40 disabled                                                                                                |
+| Playwright WebKit                                     | PASS 86/86 mock and 40/40 disabled                                                                                                |
+| Accessibility                                         | PASS 31 mock and 6 disabled axe analyses per engine for the Phase 10 spec. No reported violations under the configured tags       |
+| npm run lint, npm run typecheck, npm run format:check | PASS                                                                                                                              |
+| npm test                                              | PASS 60/60 including three additional tests for formatting, protected writes, conflict handling and audit independence            |
+| npm run test:smoke                                    | PASS 2/2 on each development mode                                                                                                 |
+| npm run build and npm run test:production             | PASS 109/109 checks against a fresh build. Four route manifests, 8 client and 44 server JS files checked with finite marker scans |
+| npm audit                                             | PASS zero reported vulnerabilities                                                                                                |
+| git diff --check and local file review                | PASS. No staged files. No credentials identified by local pattern checks                                                          |
+| npm ci                                                | NOT RUN. No dependency changes                                                                                                    |
+| Real device and screen-reader testing                 | NOT RUN. Automated tests cannot establish full WCAG compliance                                                                    |
+
+Full browser runs used warmed servers, one worker, separate output folders, existing timeouts and zero retries. The seven widths and both themes were exercised. The 378 full browser tests exclude the eight focused checks. The original loopback development server remained on port 3000. The production process and isolated disabled server were stopped after testing. The disabled copy inherited dependencies and was retained intact at ignored `node_modules/.cache/p101-disabled-app` (804,728,996 bytes).
+
+The original development log increased from 108 to 135 MaxListenersExceededWarning entries. The isolated disabled log had zero. The earlier investigation in section 26 remains relevant. No listener limits changed. The new query cache subscription returns its unsubscribe function. The warning remains unresolved. The development filesystem and runner color preference warnings also recurred. The existing extra dependency entries in section 28 were left unchanged.
+
+The working tree contains 53 modified and three new files, including 34 updated PNGs and two new PNGs. The other seven regenerated captures matched the originals. Review these local changes before any commit or publication.
+
 ## 1. Git starting state
 
 The independent admin-dashboard root was clean on develop. A safe fetch and ls-remote confirmed origin at [majdsheikh-dev/ai-fashion-admin-dashboard](https://github.com/majdsheikh-dev/ai-fashion-admin-dashboard). Local and remote branch tips matched.
@@ -146,7 +188,7 @@ PASS · Node 24.14.1, npm 11.11.0. Inspected npm ls --depth=0. Existing extraneo
 
 ## 29. Created and modified files
 
-A means added and M means modified. Section 40 enumerates the additional 41 new PNG files.
+A means added and M means modified. The original 41 screenshots are included in the updated inventory in section 40.
 
 ```text
 M  AGENTS.md
@@ -295,7 +337,7 @@ PASS · Reviewed origin, author privacy, file scope, staged diffs, local credent
 
 ## 40. Screenshot locations
 
-Chrome captures under docs/screenshots/phase-10. Error and recovery have separate files. The 24 module views and 17 additional captures were reviewed locally.
+Phase 10.1 Chrome captures under docs/screenshots/phase-10. The 24 module views and 19 additional captures were reviewed locally.
 
 | File                                                                            | Pixels      |
 | ------------------------------------------------------------------------------- | ----------- |
@@ -313,15 +355,17 @@ Chrome captures under docs/screenshots/phase-10. Error and recovery have separat
 | [audit-logs-light.png](screenshots/phase-10/audit-logs-light.png)               | 1440 × 1178 |
 | [audit-logs-mobile-dark.png](screenshots/phase-10/audit-logs-mobile-dark.png)   | 390 × 1553  |
 | [audit-logs-mobile-light.png](screenshots/phase-10/audit-logs-mobile-light.png) | 390 × 1553  |
+| [confirmation-dark.png](screenshots/phase-10/confirmation-dark.png)             | 390 × 844   |
 | [confirmation.png](screenshots/phase-10/confirmation.png)                       | 320 × 420   |
 | [conflict.png](screenshots/phase-10/conflict.png)                               | 320 × 420   |
 | [disabled.png](screenshots/phase-10/disabled.png)                               | 1280 × 940  |
 | [empty.png](screenshots/phase-10/empty.png)                                     | 1280 × 940  |
 | [error.png](screenshots/phase-10/error.png)                                     | 1280 × 940  |
 | [event.png](screenshots/phase-10/event.png)                                     | 1280 × 940  |
+| [health-partial.png](screenshots/phase-10/health-partial.png)                   | 1280 × 1094 |
 | [loading.png](screenshots/phase-10/loading.png)                                 | 1280 × 940  |
 | [matrix.png](screenshots/phase-10/matrix.png)                                   | 1280 × 1741 |
-| [partial.png](screenshots/phase-10/partial.png)                                 | 1280 × 1506 |
+| [partial.png](screenshots/phase-10/partial.png)                                 | 1280 × 1542 |
 | [policy.png](screenshots/phase-10/policy.png)                                   | 1280 × 940  |
 | [protected.png](screenshots/phase-10/protected.png)                             | 1280 × 940  |
 | [recovery.png](screenshots/phase-10/recovery.png)                               | 1280 × 940  |

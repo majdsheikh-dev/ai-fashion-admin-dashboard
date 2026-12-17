@@ -279,7 +279,7 @@ export function directory(kind: Kind, mode: Scenario): Provider {
           rows.push(draft);
           return draft;
         }
-        if (!id) throw Error();
+        if (!id || mode === "Missing detail") throw Error();
         const old = find(id);
         if (old.kind === "audit" || old.version !== version) throw new Conflict();
         const next = structuredClone(old);
