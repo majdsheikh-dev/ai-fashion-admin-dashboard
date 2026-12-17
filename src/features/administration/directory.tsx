@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { modules } from "@/config/navigation";
@@ -52,6 +52,15 @@ export function Directory({ provider: p }: { provider: Provider }) {
     [text, type] = useState(""),
     [selected, open] = useState(""),
     [message, say] = useState("");
+  useEffect(() => {
+    const term = request.shape.search.safeParse(text);
+    if (!term.success || term.data === f.search) return;
+    const timer = setTimeout(
+      () => set((current) => ({ ...current, search: term.data, page: 1 })),
+      200,
+    );
+    return () => clearTimeout(timer);
+  }, [text, f.search]);
   const q = useQuery(list(p, f)),
     d = q.data;
   if (d && !d.rows.length && f.page > 1) set({ ...f, page: 1 });
@@ -194,11 +203,7 @@ export function Directory({ provider: p }: { provider: Provider }) {
               value={text}
               maxLength={64}
               invalid={!request.shape.search.safeParse(text).success}
-              onSearch={(v) => {
-                type(v);
-                const term = request.shape.search.safeParse(v);
-                if (term.success) change({ search: term.data });
-              }}
+              onSearch={type}
             >
               {filter("status", status)}
               {filter("category", category)}

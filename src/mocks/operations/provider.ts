@@ -50,7 +50,7 @@ export function read(mode: Scenario) {
   guard();
   let fail = mode === "Provider failure";
   return async (s: AbortSignal) => {
-    await delay(mode === "Slow" ? 4000 : 180, s);
+    await delay(mode === "Slow" ? 4000 : 0, s);
     if (fail) {
       fail = false;
       throw Error();

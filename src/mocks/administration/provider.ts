@@ -32,14 +32,16 @@ export function aggregates(mode: Scenario): AnalyticsProvider {
         { start: date(n).slice(0, 10), endExclusive: fixtureEnd, days },
         mode.toLowerCase(),
       );
-      const cases = page.parse(
-        await create("feedback", "Normal").list(
+      const [entries, observations] = await Promise.all([
+        create("feedback", "Normal").list(
           { ...initial, days: n === 7 ? "7" : "30", size: 50 },
           s,
         ),
-      );
+        weather("Normal").read(n, s),
+      ]);
+      const cases = page.parse(entries);
       const feedback = cases.rows.filter((r) => r.category === "General feedback").length;
-      const w = totals(report.parse(await weather("Normal").read(n, s)));
+      const w = totals(report.parse(observations));
       return {
         overview,
         feedback,

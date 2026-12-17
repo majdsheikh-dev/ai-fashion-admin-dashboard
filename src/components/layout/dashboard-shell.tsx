@@ -27,12 +27,9 @@ function Breadcrumbs({
   current: Destination | undefined;
   detail: string | undefined;
 }) {
-  if (!current) return null;
+  if (!current || !detail) return null;
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="min-w-0 text-sm max-md:order-last max-md:w-full max-md:px-2 max-md:pb-2 md:flex-1"
-    >
+    <nav aria-label="Breadcrumb" className="mb-4 text-sm">
       <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
         {current.href !== modules.overview.href && (
           <li className="flex items-center gap-2 text-muted-foreground">
@@ -55,7 +52,7 @@ function Breadcrumbs({
           </li>
         )}
         <li aria-current="page" className="font-medium">
-          {detail ?? current.label}
+          {detail}
         </li>
       </ol>
     </nav>
@@ -138,7 +135,7 @@ export function DashboardShell({
       <div className="flex min-h-dvh">
         <Sidebar appName={appName} current={current} collapsed={collapsed} />
         <div className="min-w-0 flex-1">
-          <header className="flex min-h-[4.5rem] flex-wrap items-center gap-x-2 gap-y-1 border-b bg-surface px-2 py-2 sm:px-5 lg:px-7">
+          <header className="flex h-[4.5rem] items-center gap-x-2 border-b bg-surface px-2 py-2 sm:px-5 lg:px-7">
             <MobileDrawer appName={appName} current={current} />
             <div className="flex items-center gap-2 md:hidden">
               <span className="logo size-8" aria-hidden="true" />
@@ -161,8 +158,7 @@ export function DashboardShell({
             >
               <Toggle className="rtl:rotate-180" />
             </IconButton>
-            <span className="me-2 hidden h-5 border-s md:block" aria-hidden="true" />
-            <Breadcrumbs current={current} detail={detail} />
+
             <div className="ms-auto flex items-center gap-1 xl:gap-3">
               <NavigationSearch />
               <div className="hidden sm:block">
@@ -188,6 +184,7 @@ export function DashboardShell({
             tabIndex={-1}
             className="mx-auto max-w-[86rem] scroll-mt-4 px-4 py-6 focus-visible:-outline-offset-4 sm:p-8 xl:p-10"
           >
+            <Breadcrumbs current={current} detail={detail} />
             {children}
           </main>
         </div>

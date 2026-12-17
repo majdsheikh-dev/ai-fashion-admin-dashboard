@@ -91,7 +91,8 @@ function Session({
     }
   });
   const c = useQueryClient(),
-    busy = useIsFetching();
+    busy = useIsFetching(),
+    refreshing = useIsFetching({ predicate: (q) => q.state.data !== undefined });
   useEffect(() => {
     if (mode !== "Provider failure") return;
     return c.getQueryCache().subscribe((event) => {
@@ -108,6 +109,9 @@ function Session({
   };
   return (
     <>
+      <span className="sr-only" role="status">
+        {refreshing ? "Refreshing data" : ""}
+      </span>
       <PageHeader
         title={id ? "Audit event" : modules[kind].label}
         description={descriptions[kind]}
@@ -117,7 +121,7 @@ function Session({
             disabled={!!busy}
             onClick={() => void c.invalidateQueries()}
           >
-            <RefreshCw />
+            <RefreshCw className={refreshing ? "motion-safe:animate-spin" : undefined} />
             Refresh
           </Button>
         }

@@ -1,0 +1,9 @@
+# Phase 10.2 · Navigation and responsiveness
+
+The reported slow transitions had several contributors. First visits compile development routes, normal mock reads waited on timers, aggregate calls ran sequentially and charts add rendering cost. [Paired timings](PERFORMANCE_RESULTS.md) show faster data on all twelve warm routes with a slower heading measurement. The warm data tail, cold LCP and search tail remain above goals. Development listener warnings persist.
+
+[Navigation](NAVIGATION_ARCHITECTURE.md) retains the shell, removes repeated primary trails and keeps return links for details. Changes include pending feedback, selective prefetch, active row scrolling, loading skeletons, background status, delayed search dispatch, concurrent aggregate reads and an asynchronous chart module. No package or production access changes. [Reviewed images](screenshots/phase-10-2/) include desktop, compact, mobile, table, confirmation, detail, loading, failure and recovered states. Earlier galleries are historical.
+
+PASS lint, types, format, unit/integration 60, smoke 2, production build and 109 isolation checks, npm audit zero. PASS Chrome mock 89 including axe, plus strengthened detail capture. Initial tooling and selector failures are recorded in [progress](AUTONOMOUS_PROGRESS.md). Cross-engine and disabled matrix scheduled for Phase 11. [Reliability](RELIABILITY_TESTING.md) covers local stress only.
+
+Keyboard walkthrough via Chrome automation, manually reviewed. An initial selector timed out against a hidden permissions table. Selecting the labelled directory exposed the intended rows. Tab focused Skip to content, Enter reached main, Ctrl+K focused search, Shift+Tab reached Close, Tab returned to search, Escape restored main and a second search for audit followed by Enter opened Audit Logs. Each sampled focus outline was 3px. Trace retained only in test-results/p102-keyboard.zip. Physical devices and screen readers NOT RUN.

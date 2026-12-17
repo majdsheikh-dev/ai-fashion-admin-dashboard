@@ -35,7 +35,7 @@ The server-rendered placeholder uses the selected record, related links and a lo
 ## Responsive behavior
 
 - At 64rem and wider, the sidebar is 17rem expanded or 4.75rem collapsed. Its navigation scrolls separately. Collapse survives dashboard links and resets on reload. It writes nothing to browser storage.
-- Below 64rem, use the menu button to open the drawer. It closes on navigation, Escape, outside dismissal, the close button or a transition to desktop. Below 40rem, the existing theme selector moves into the drawer. The header uses compact controls and stacks breadcrumbs at narrow widths.
+- Below 64rem, use the menu button to open the drawer. It closes on navigation, Escape, outside dismissal, the close button or a transition to desktop. Below 40rem, the existing theme selector moves into the drawer. The header stays 4.5rem tall. Only nested pages show a wrapping trail inside main. See [navigation architecture](NAVIGATION_ARCHITECTURE.md).
 - Check 320, 390, 768, 1024, 1280, 1440 and 1920 CSS pixels in light and dark. Use logical alignment and margins, visible focus, meaningful labels, wrapping text and touch-friendly targets. Test actual zoom, direction changes and assistive technology before release.
 - The bell opens the Notifications preview without a count. The account menu is explicitly a development preview and links to Settings. It represents no signed-in user.
 
@@ -67,4 +67,4 @@ The [Wardrobes directory](http://127.0.0.1:3000/dashboard/wardrobes), [Taxonomy]
 
 ## Operations
 
-[Weather](http://127.0.0.1:3000/dashboard/weather), [Feedback and Complaints](http://127.0.0.1:3000/dashboard/feedback) and [Notifications](http://127.0.0.1:3000/dashboard/notifications) reuse the Operations group in the sidebar, search and breadcrumbs. First-column buttons open in-place details with no new history entry. Escape closes before submission. No nested routes or recipient links are registered.
+[Weather](http://127.0.0.1:3000/dashboard/weather), [Feedback and Complaints](http://127.0.0.1:3000/dashboard/feedback) and [Notifications](http://127.0.0.1:3000/dashboard/notifications) reuse the Operations group in the sidebar and search. First-column buttons open in-place details with no new history entry. Escape closes before submission. No nested routes or recipient links are registered.

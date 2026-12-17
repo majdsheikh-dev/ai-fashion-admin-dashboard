@@ -24,7 +24,10 @@ function guard() {
     throw new Error("Preview unavailable");
 }
 
-function selectPage(data: UserDetails[], { filters, sort, page, pageSize }: ListRequest) {
+export function selectPage(
+  data: UserDetails[],
+  { filters, sort, page, pageSize }: ListRequest,
+) {
   const query = filters.search.toLowerCase();
   const matches = data.filter(
     (row) =>
@@ -92,10 +95,12 @@ function wait(ms: number, signal: AbortSignal) {
 export function createUsersProvider(scenario: Scenario): UsersProvider {
   guard();
   const data = scenario === "empty" ? [] : createRecords();
+  let loaded = false;
   let fail = scenario === "failure";
   async function read(signal: AbortSignal) {
-    await wait(scenario === "slow" ? 5000 : 250, signal);
+    await wait(scenario === "slow" ? 5000 : loaded ? 250 : 0, signal);
     signal.throwIfAborted();
+    loaded = true;
     if (fail) {
       fail = false;
       throw new UserDataError("unavailable");
