@@ -43,14 +43,16 @@ async function checkPage(page: Page, item: Destination) {
       page.getByText(/Operations data disabled|Synthetic data · Local preview/),
     ).toBeVisible();
     await expect(page.getByText("Planned module")).toHaveCount(0);
+  } else if (item.group !== "AI Services") {
+    await expect(
+      page.getByText(new RegExp(item.group + " data disabled|Synthetic data · " + item.group)),
+    ).toBeVisible();
+    await expect(page.getByText("Planned module")).toHaveCount(0);
   } else await expect(page.getByText("Planned module", { exact: true })).toBeVisible();
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
-  await expect(crumbs.locator("li")).toHaveText([
-    ...(item === modules.overview ? [] : ["Overview"]),
-    item.group,
-    item.label,
-  ]);
-  await expect(crumbs.locator('[aria-current="page"]')).toHaveText(item.label);
+  await expect(crumbs).toHaveCount(0);
+  await expect(page.getByRole("banner")).toHaveCSS("height", "72px");
+  await expect(page.locator("main h1")).toHaveCount(1);
   if (await nav(page).isVisible()) {
     await expect(nav(page).locator('[aria-current="page"]')).toHaveAttribute("href", item.href);
   }
@@ -103,10 +105,7 @@ for (const scheme of ["dark", "light"] as const) {
       await expect(page.locator("header input[type=radio]:checked")).toHaveCount(1);
       await checkPage(page, modules.recommendations);
       await expect(page.getByRole("radio", { name: scheme })).toBeChecked();
-      await page
-        .getByRole("navigation", { name: "Breadcrumb" })
-        .getByRole("link", { name: "Overview" })
-        .click();
+      await nav(page).getByRole("link", { name: "Overview" }).click();
       await checkPage(page, modules.overview);
     },
   );

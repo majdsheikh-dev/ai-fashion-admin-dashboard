@@ -1,6 +1,8 @@
 "use client";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import Link, { useLinkStatus } from "next/link";
+import { useRouter } from "next/navigation";
+import { Spinner } from "@/components/ui/feedback";
+import { useEffect, useState, useRef } from "react";
 import { Dialog } from "radix-ui";
 import { CodeXml, Menu, X } from "lucide-react";
 import { groups, destinations, type Destination } from "@/config/navigation";
@@ -17,7 +19,29 @@ type NavigationProps = {
   onNavigate?: () => void;
 };
 
+function LinkFeedback() {
+  const { pending } = useLinkStatus();
+  return pending ? (
+    <span
+      aria-hidden="true"
+      className="absolute inset-y-0 start-0 flex items-center text-accent-foreground"
+    >
+      <Spinner className="size-3" />
+    </span>
+  ) : null;
+}
 function Navigation({ appName, current, collapsed = false, onNavigate }: NavigationProps) {
+  const router = useRouter();
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const panel = panelRef.current;
+    const active = panel?.querySelector("[aria-current=page]");
+    if (!panel || !active) return;
+    const bounds = panel.getBoundingClientRect(),
+      row = active.getBoundingClientRect();
+    if (row.bottom > bounds.bottom || row.top < bounds.top)
+      panel.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
+  }, [current, collapsed]);
   return (
     <>
       <div
@@ -36,6 +60,7 @@ function Navigation({ appName, current, collapsed = false, onNavigate }: Navigat
         </div>
       </div>
       <nav
+        ref={panelRef}
         aria-label="Dashboard"
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:thin]"
       >
@@ -45,7 +70,7 @@ function Navigation({ appName, current, collapsed = false, onNavigate }: Navigat
             className={
               collapsed
                 ? "mt-2 border-t pt-2 first:mt-0 first:border-none first:pt-0"
-                : "mt-5 first:mt-0"
+                : "mt-4 first:mt-0"
             }
           >
             <p
@@ -66,16 +91,25 @@ function Navigation({ appName, current, collapsed = false, onNavigate }: Navigat
                     <Link
                       tabIndex={0}
                       href={item.href}
+                      prefetch={false}
+                      onFocus={() => {
+                        if (!active) router.prefetch(item.href);
+                      }}
+                      onPointerEnter={(event) => {
+                        if (!active && event.pointerType === "mouse")
+                          router.prefetch(item.href);
+                      }}
                       aria-current={active ? "page" : undefined}
                       {...(onNavigate ? { onNavigate } : {})}
                       className={cn(
-                        "flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors focus-visible:-outline-offset-2 lg:min-h-9",
+                        "relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors focus-visible:-outline-offset-2 lg:min-h-9",
                         active
                           ? "bg-sidebar-accent font-semibold text-accent-foreground"
                           : "text-muted-foreground hover:bg-muted hover:text-foreground",
                         collapsed && "justify-center px-0",
                       )}
                     >
+                      <LinkFeedback />
                       <ModuleIcon href={item.href} className="size-[18px] shrink-0" />
                       <span className={collapsed ? "sr-only" : "wrap-anywhere"}>
                         {item.label}

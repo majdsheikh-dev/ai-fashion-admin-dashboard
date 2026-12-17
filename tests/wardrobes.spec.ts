@@ -88,14 +88,15 @@ if (!mock) {
                   ? "Garment details"
                   : "Review queue";
           await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-          await expect(
-            page.getByRole("navigation", { name: "Breadcrumb" }).locator("li"),
-          ).toHaveText([
-            "Overview",
-            "Workspace",
-            "Wardrobes",
-            ...(view === "directory" ? [] : [title]),
-          ]);
+          const trail = page.getByRole("navigation", { name: "Breadcrumb" });
+          if (view === "directory") await expect(trail).toHaveCount(0);
+          else
+            await expect(trail.locator("li")).toHaveText([
+              "Overview",
+              "Workspace",
+              "Wardrobes",
+              title,
+            ]);
           await expect(page.locator('#desktop-sidebar a[aria-current="page"]')).toHaveAttribute(
             "href",
             path,

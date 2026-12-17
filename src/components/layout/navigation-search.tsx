@@ -36,6 +36,7 @@ function SearchPanel({ close }: { close: () => void }) {
       <div className="flex items-center gap-3 border-b px-4 py-3">
         <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <input
+          maxLength={96}
           type="text"
           autoComplete="off"
           role="combobox"
@@ -126,7 +127,7 @@ export function NavigationSearch({ launcher = false }: { launcher?: boolean }) {
         event.defaultPrevented
       )
         return;
-      if (document.querySelector('[role="dialog"],[role="menu"]')) return;
+      if (document.querySelector('[role="dialog"],[role="alertdialog"],[role="menu"]')) return;
       event.preventDefault();
       shortcutOrigin.current =
         document.activeElement instanceof HTMLElement &&

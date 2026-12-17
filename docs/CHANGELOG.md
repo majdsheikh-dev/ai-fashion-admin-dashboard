@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 10.1 · Local polish
+
+- Updated suspension prompts, protected and unavailable action checks, scenario labels and light-mode contrast across the six Phase 10 screens.
+- Standardized number grouping in charts, reports and CSV. Added wardrobe category shares and expanded browser, accessibility and provider tests. See [final local review](PHASE_10_REPORT.md#phase-101-final-local-review).
+
+## Phase 10 · Local review
+
+- Added six development-only previews, versioned administrator and security review simulations, a read-only audit detail route, aggregate CSV export, capability history and settings.
+- Shared the mobile dialog viewport hook and extended browser, contract and production checks. [Review evidence](PHASE_10_REPORT.md) covers boundaries and outstanding work. Phase 08 remains deferred.
+
 ## Phase 09 · Accepted development milestone
 
 - [Final review](PHASE_09_FINAL_REVIEW.md) covers readable UTC times, accessible status tones, mobile dialog actions and weather outcomes. Phase 08 remains deferred. No release tag or deployment.
@@ -59,3 +69,23 @@
 - Added Zod configuration checks, server-only environment access, baseline response headers and production rejection of mock mode.
 - Added Node.js configuration and live HTTP smoke tests.
 - Recorded the architecture, security review boundaries, PROPOSED API strategy, contributor instructions and roadmap. Authentication, feature pages, adapters and backend work remain pending.
+
+## Phase 10.2 · 2026-12-17
+
+Simplified primary navigation, retained nested trails, introduced link feedback and intent prefetch, split administration plots and shortened synthetic reads. Added [performance evidence](PERFORMANCE_RESULTS.md) and [reliability coverage](RELIABILITY_TESTING.md).
+
+## Phase 10.3 · 2026-12-17
+
+Added short-panel navigation regression coverage and repeated warmed timings.
+
+## Phase 11 · 2026-12-17
+
+Recorded the three-engine mock and disabled matrix and extended design system checks to 1920 px.
+
+## Phase 11.1 · 2026-12-17
+
+Added cache eviction and analytics cancellation tests and documented fixes and verification.
+
+## Phase 11.2 · 2026-12-17
+
+Reviewed architecture and added proposed integration requirements, quality checklist and future system testing plan.

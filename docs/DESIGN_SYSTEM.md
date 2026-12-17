@@ -96,3 +96,11 @@ English is the initial language. Prefer start/end alignment, logical spacing, fl
 ## Wardrobe previews
 
 Use the compact synthetic notice, local links, metric cards and [shared tables](DATA_TABLE.md) inside DashboardShell. At narrow widths the refresh icon keeps its accessible name, filters can expand and the first garment name opens details. Color values are optional decoration beside text. Status badges always include the decision. Generic Lucide icons contain no uploaded data. Details separate original suggestions and current metadata. Dialogs use Radix focus management, bounded scrolling, explicit confirmation, inline validation and live saving, success or failure text. Test 320, 390, 768, 1024, 1280, 1440 and 1920 pixels across both themes. See [actual examples](screenshots/phase-07/).
+
+## Administration previews
+
+Keep the phase banner, page heading and Refresh consistent across routes. Use compact metric grids, semantic text badges and provider-paged tables with local horizontal scrolling. The read-only permission matrix can narrow to one role. Trend charts have UTC tables and no motion. Distribution bars include grouped counts and optional wardrobe shares. Light-mode helper text and badge tones use slightly darker semantic tokens scoped to these previews. Reserve destructive buttons for suspension and its confirmation. The banner follows the navigation group. The failure scenario reads Recovered after a successful retry. Keep disconnected configuration separate from historical examples. The Radix dialog shares viewport tracking with Operations and uses a wrapping sticky footer. Retain the shell theme provider and reduced-motion behavior.
+
+## Dashboard hierarchy
+
+Keep global actions in a single 4.5rem header. Show one module heading in main and reserve breadcrumb navigation for nested destinations. Use the existing loading, muted surface and focus tokens for pending transitions. Keep daily chart values accessible independently of the visual plot.

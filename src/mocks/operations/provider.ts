@@ -30,7 +30,7 @@ function guard() {
   if (!["development", "test"].includes(process.env.NODE_ENV))
     throw Error("Operations preview unavailable");
 }
-function delay(ms: number, s?: AbortSignal) {
+export function delay(ms: number, s?: AbortSignal) {
   guard();
   s?.throwIfAborted();
   return new Promise<void>((resolve, reject) => {
@@ -46,11 +46,11 @@ function delay(ms: number, s?: AbortSignal) {
   });
 }
 const date = (i: number) => new Date(Date.parse(start) - i * 86400000).toISOString();
-function read(mode: Scenario) {
+export function read(mode: Scenario) {
   guard();
   let fail = mode === "Provider failure";
   return async (s: AbortSignal) => {
-    await delay(mode === "Slow" ? 4000 : 180, s);
+    await delay(mode === "Slow" ? 4000 : 0, s);
     if (fail) {
       fail = false;
       throw Error();
