@@ -89,3 +89,7 @@ Added cache eviction and analytics cancellation tests and documented fixes and v
 ## Phase 11.2 · 2026-12-17
 
 Reviewed architecture and added proposed integration requirements, quality checklist and future system testing plan.
+
+## Frontend integration · 2026-12-17
+
+Merged #3 through #8 into develop and #9 into main. [Verification and limitations](FRONTEND_INTEGRATION_REVIEW.md) cover the implemented previews through Phase 11.2. Phase 08 remains deferred.
