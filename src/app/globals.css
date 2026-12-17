@@ -80,6 +80,14 @@
   --elevation-popover: 0 14px 42px #00000052;
 }
 
+:root:not(.dark) .administration-preview {
+  --muted-foreground: #495871;
+  --success: #066744;
+  --info: #1855a5;
+  --warning: #824200;
+  --danger: #ac1c39;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

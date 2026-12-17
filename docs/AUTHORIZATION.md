@@ -59,3 +59,7 @@ Require list and review permissions for the queue, read and review for decisions
 - Notifications use notifications:list, notifications:read, notifications:create, notifications:edit, notifications:schedule and notifications:cancel. Check audience scope and individual resource access independently. Reserve approval and dispatch for separate authorities with audited limits.
 
 All grants remain unimplemented. Reject unknown operations and prevent privilege changes through DTO fields.
+
+## PROPOSED administration checks
+
+The [preview matrix](ADMIN_MANAGEMENT.md) illustrates the broad table above. Require separate analytics:read and reports:export grants. Split administrators into list, read, invite-draft, propose-role, suspend and reactivate. Restrict roles:inspect independently. For security events separate list, read, acknowledge, review and append-note. Audit list and detail each require explicit grants. Use health:read for safe observations only and settings:read or settings:propose for approved fields. Deny all unspecified grants including health access until mapped. Reauthorize at commit time, bind assignment scope, prevent self-escalation and self-approval, and require recent MFA and independent approval for sensitive mutations. Treat aggregate counts as scoped reads.

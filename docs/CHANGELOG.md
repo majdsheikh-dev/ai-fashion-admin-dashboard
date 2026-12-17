@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 10.1 · Local polish
+
+- Updated suspension prompts, protected and unavailable action checks, scenario labels and light-mode contrast across the six Phase 10 screens.
+- Standardized number grouping in charts, reports and CSV. Added wardrobe category shares and expanded browser, accessibility and provider tests. See [final local review](PHASE_10_REPORT.md#phase-101-final-local-review).
+
+## Phase 10 · Local review
+
+- Added six development-only previews, versioned administrator and security review simulations, a read-only audit detail route, aggregate CSV export, capability history and settings.
+- Shared the mobile dialog viewport hook and extended browser, contract and production checks. [Review evidence](PHASE_10_REPORT.md) covers boundaries and outstanding work. Phase 08 remains deferred.
+
 ## Phase 09 · Accepted development milestone
 
 - [Final review](PHASE_09_FINAL_REVIEW.md) covers readable UTC times, accessible status tones, mobile dialog actions and weather outcomes. Phase 08 remains deferred. No release tag or deployment.

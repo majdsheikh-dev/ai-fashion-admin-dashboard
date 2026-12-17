@@ -116,8 +116,15 @@ export function DashboardShell({
         : /^\/dashboard\/wardrobes\/items\/gmt_[a-z0-9]{8}$/.test(path)
           ? "Garment details"
           : undefined;
-  const detail = user ? "User details" : wardrobe;
-  const current = user ? modules.users : wardrobe ? modules.wardrobes : destinationFor(path);
+  const audit = /^\/dashboard\/audit-logs\/aud_\d{3}$/.test(path);
+  const detail = audit ? "Audit event" : user ? "User details" : wardrobe;
+  const current = audit
+    ? modules.audit
+    : user
+      ? modules.users
+      : wardrobe
+        ? modules.wardrobes
+        : destinationFor(path);
   const Toggle = collapsed ? PanelLeftOpen : PanelLeftClose;
   return (
     <TooltipProvider delayDuration={250}>

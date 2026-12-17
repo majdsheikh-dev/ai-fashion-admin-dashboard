@@ -43,6 +43,11 @@ async function checkPage(page: Page, item: Destination) {
       page.getByText(/Operations data disabled|Synthetic data · Local preview/),
     ).toBeVisible();
     await expect(page.getByText("Planned module")).toHaveCount(0);
+  } else if (item.group !== "AI Services") {
+    await expect(
+      page.getByText(new RegExp(item.group + " data disabled|Synthetic data · " + item.group)),
+    ).toBeVisible();
+    await expect(page.getByText("Planned module")).toHaveCount(0);
   } else await expect(page.getByText("Planned module", { exact: true })).toBeVisible();
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(crumbs.locator("li")).toHaveText([

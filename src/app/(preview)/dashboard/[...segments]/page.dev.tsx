@@ -11,6 +11,12 @@ export function generateStaticParams() {
       (item) =>
         item.href !== modules.overview.href &&
         item.href !== modules.users.href &&
+        item.href !== modules.analytics.href &&
+        item.href !== modules.admins.href &&
+        item.href !== modules.security.href &&
+        item.href !== modules.audit.href &&
+        item.href !== modules.system.href &&
+        item.href !== modules.settings.href &&
         item.href !== modules.weather.href &&
         item.href !== modules.feedback.href &&
         item.href !== modules.notifications.href &&
@@ -28,6 +34,12 @@ async function resolveModule({ params }: Props) {
   const item = destinationFor([modules.overview.href, ...segments].join("/"));
   if (
     !item ||
+    item.href === modules.analytics.href ||
+    item.href === modules.admins.href ||
+    item.href === modules.security.href ||
+    item.href === modules.audit.href ||
+    item.href === modules.system.href ||
+    item.href === modules.settings.href ||
     item.href === modules.weather.href ||
     item.href === modules.feedback.href ||
     item.href === modules.notifications.href ||

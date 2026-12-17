@@ -1,5 +1,6 @@
 import { readableUtc, utcMinute } from "./utc";
-import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useDialogViewport } from "@/components/shared/use-dialog-viewport";
+import { useState, useRef, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -231,24 +232,7 @@ export function Details({
   id: string;
   close: (r?: Row) => void;
 }) {
-  const content = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    const box = content.current;
-    if (!viewport || !box) return;
-    function resize() {
-      if (!viewport || !box) return;
-      box.style.top = viewport.offsetTop + viewport.height / 2 + "px";
-      box.style.maxHeight = Math.max(1, viewport.height - 24) + "px";
-    }
-    resize();
-    viewport.addEventListener("resize", resize);
-    viewport.addEventListener("scroll", resize);
-    return () => {
-      viewport.removeEventListener("resize", resize);
-      viewport.removeEventListener("scroll", resize);
-    };
-  }, []);
+  const content = useDialogViewport();
   const [trigger] = useState(() => document.activeElement);
   const fresh = id === "new",
     q = useQuery({ ...detailQuery(p, id), enabled: !fresh }),

@@ -79,3 +79,7 @@ The preview layout retains DashboardShell and mounts feature boundaries only und
 Three explicit page.dev.tsx entries delegate to a shared server guard. The catch-all excludes each path in both enumeration and resolution. A disabled page mounts no mock provider. Production excludes the development extension entirely. The existing shell owns navigation. Dialog details avoid exposing case IDs in URLs and preserve list controls. Unregistered descendants return 404.
 
 The weather, feedback and notifications domain files own their allowlists. Operations contracts combine the two editable record types. Components receive adapters through a scenario-specific composition root. Fixtures and simulated delays stay under src/mocks/operations. No service credential or browser location API is involved. Phase 08 remains deferred.
+
+## Phase 10
+
+Six thin development pages enter a shared server guard and disabled state. Only explicit mock mode mounts the scenario boundary, scoped QueryProvider and feature views. A separate mock extension and static ID enumeration protect audit details. Administrator and event dialogs retain the active directory session. The shared viewport hook detaches scroll and resize handlers. Feature contracts live beside their views. Composition injects development providers from src/mocks/administration. No route handler, persistent identity, database or live client exists.
