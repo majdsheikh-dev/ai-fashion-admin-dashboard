@@ -80,3 +80,22 @@ if (process.env.TEST_OVERVIEW === "mock") {
     await expect(crumb).toHaveCount(0);
   });
 }
+
+test("short navigation panels reveal the current destination", async ({ page: p }) => {
+  await p.setViewportSize({ width: 1024, height: 420 });
+  await p.goto("/dashboard/settings");
+  await expect(p.locator("header input:checked")).toHaveCount(1);
+  const current = p.locator('#desktop-sidebar a[aria-current="page"]');
+  await expect(current).toBeInViewport({ ratio: 0.99 });
+  await button(p, "Collapse sidebar").press("Enter");
+  await expect(current).toBeInViewport({ ratio: 0.99 });
+  await p.setViewportSize({ width: 320, height: 420 });
+  await button(p, "Open navigation").press("Enter");
+  const drawer = p.getByRole("dialog", { name: "Navigation" });
+  await expect(drawer.locator('a[aria-current="page"]')).toBeInViewport({ ratio: 0.99 });
+  await p.keyboard.press("Control+k");
+  await expect(p.getByRole("dialog")).toHaveCount(1);
+  await expect(drawer).toBeVisible();
+  await p.keyboard.press("Escape");
+  await expect(button(p, "Open navigation")).toBeFocused();
+});

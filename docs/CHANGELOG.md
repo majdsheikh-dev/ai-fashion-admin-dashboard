@@ -73,3 +73,7 @@
 ## Phase 10.2 · 2026-12-17
 
 Simplified primary navigation, retained nested trails, introduced link feedback and intent prefetch, split administration plots and shortened synthetic reads. Added [performance evidence](PERFORMANCE_RESULTS.md) and [reliability coverage](RELIABILITY_TESTING.md).
+
+## Phase 10.3 · 2026-12-17
+
+Added short-panel navigation regression coverage and repeated warmed timings.
