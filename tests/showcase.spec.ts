@@ -172,7 +172,7 @@ for (const scheme of ["light", "dark"] as const) {
     await page.getByRole("radio", { name: scheme }).check();
     await expect(page.locator("html")).toHaveClass(new RegExp(scheme));
     await page.mouse.move(0, 0);
-    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 960 });
       for (const name of sections) {
         await page.getByRole("tab", { name }).click();
@@ -194,7 +194,7 @@ for (const scheme of ["light", "dark"] as const) {
     }
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(new RegExp(scheme));
-    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 844 });
       expect
         .soft(
