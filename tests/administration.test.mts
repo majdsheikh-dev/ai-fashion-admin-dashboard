@@ -221,3 +221,46 @@ test("conflict preserves account and successful edits leave independent audit sa
   await p.save(suspend);
   assert.deepEqual(await log.list(initial, s), snapshot);
 });
+
+test(
+  "inactive administrator search drops its term but preserves the base page",
+  { timeout: 3000 },
+  async () => {
+    const c = new QueryClient();
+    const p = directory("admins", "Normal");
+    const base = list(p, initial);
+    const term = list(p, { ...initial, search: "Cove" });
+    const original = await c.fetchQuery(base);
+    const cache = c.getQueryCache();
+    let unsubscribe: () => void = () => {};
+    const removed = new Promise<void>((resolve) => {
+      unsubscribe = cache.subscribe((event) => {
+        if (event.type === "removed" && event.query.queryKey === term.queryKey) resolve();
+      });
+    });
+    try {
+      const result = await c.fetchQuery(term);
+      assert.ok(result.rows.length > 0);
+      assert.ok(result.total < original.total);
+      await removed;
+      assert.equal(c.getQueryState(term.queryKey), undefined);
+      assert.deepEqual(c.getQueryData(base.queryKey), original);
+    } finally {
+      unsubscribe();
+      c.clear();
+    }
+  },
+);
+
+test("aborting analytics does not cache a late result or poison the next read", async () => {
+  const c = new QueryClient();
+  const slow = analytics(aggregates("Slow"), 7);
+  const pending = c.fetchQuery(slow);
+  const rejected = assert.rejects(pending, { name: "Error", message: "CancelledError" });
+  await c.cancelQueries({ queryKey: slow.queryKey });
+  await rejected;
+  assert.equal(c.getQueryData(slow.queryKey), undefined);
+  const fresh = await c.fetchQuery(analytics(aggregates("Normal"), 7));
+  assert.equal(fresh.overview.range.days, 7);
+  c.clear();
+});
