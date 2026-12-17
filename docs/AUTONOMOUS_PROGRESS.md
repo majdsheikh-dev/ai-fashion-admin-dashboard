@@ -35,3 +35,15 @@ PASS corrected lint, types, format, build, 109 production, 60 unit/integration, 
 ## 2 · Review completed
 
 Runtime unchanged, Chrome reliability 4/4. Warm data p95 629 ms. Next verify test types and publication, then run all three engines in both modes on feature/phase-11-frontend-qa.
+
+## 3 · Matrix entry
+
+[PR #5](https://github.com/majdsheikh-dev/ai-fashion-admin-dashboard/pull/5) verified fbdd38a0e42c6f1f26aa812377263057fd25deb7. Current feature/phase-11-frontend-qa. Run warmed mock 90 per engine, then disabled 42 per engine. Inspect any failures and retain traces.
+
+## 3 · Mock matrix passed
+
+Chrome 90/90, Firefox 90/90, WebKit 90/90, sequential, zero retries. Extended design system and landing overflow checks to 1920. Rechecked Chrome responsive showcase 2/2 because the change landed during the first engine run. Next verify disabled smoke and 42 cases per engine on isolated 3107.
+
+## 3 · Matrix complete
+
+PASS 270 mock and 126 disabled, smoke 2 disabled. Reviewed generated screenshots, stopped isolated listener, retained evidence. Next publish the matrix and inventory resolved defects on feature/phase-11-1-regression-fixes.

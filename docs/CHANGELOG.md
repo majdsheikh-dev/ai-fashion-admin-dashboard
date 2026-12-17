@@ -77,3 +77,7 @@ Simplified primary navigation, retained nested trails, introduced link feedback 
 ## Phase 10.3 · 2026-12-17
 
 Added short-panel navigation regression coverage and repeated warmed timings.
+
+## Phase 11 · 2026-12-17
+
+Recorded the three-engine mock and disabled matrix and extended design system checks to 1920 px.
