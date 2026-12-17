@@ -1,0 +1,9 @@
+# Dashboard navigation architecture
+
+The App Router layout retains DashboardShell, header, theme and sidebar state across internal Link transitions. Search routes come from the destination registry. Direct links still pass through server route validation. Primary destinations show a single H1 and current sidebar entry. Nested main content supplies a wrapping breadcrumb and return link. Escape restores overlay focus. Search ignores shortcuts inside active menus and dialogs.
+
+Sidebar links disable blanket prefetch and request routes on mouse intent or focus. Next controls cache and development prefetch availability. Pending state belongs to the Link so a superseded transition cannot leave a global spinner. The loading boundary announces the module change and reserves space for the heading, metrics and body. Active rows scroll within the navigation pane only. Color transitions use existing styles and animated refresh indicators respect reduced motion.
+
+Scenario providers deliberately remount on scenario changes. Keep local mutation state isolated. Query keys identify validated input, AbortSignal follows reads, successful edits reconcile detail and invalidate lists. Keep default one-minute freshness, five-minute inactive retention and no automatic retries. Short-lived administration search entries are collected on inactivity. Never persist these caches. Future sign-out or account, tenant or privilege changes must cancel requests, clear queries and mutations, discard local drafts, rotate session state and create a fresh scoped client before rendering again. The server must authorize every request.
+
+Only the administration visual plot loads dynamically. The textual table remains in the normal tree. React commit durations were not profiled. Shell identity and measured time to visible data are observable proxies. See [measurements](PERFORMANCE_RESULTS.md).

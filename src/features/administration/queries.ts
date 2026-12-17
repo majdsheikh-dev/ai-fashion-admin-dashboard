@@ -51,6 +51,7 @@ export function list(p: Provider, f: Request) {
   const input = validate(p.kind, f);
   return queryOptions({
     queryKey: [p.kind, "list", input],
+    ...(input.search ? { gcTime: 0 } : {}),
     queryFn: async ({ signal }) => {
       const d = page.parse(await p.list(input, signal));
       if (

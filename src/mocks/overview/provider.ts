@@ -13,6 +13,7 @@ export const scenarios = {
 export type Scenario = keyof typeof scenarios;
 
 export function createPreviewProvider(scenario: Scenario): OverviewProvider {
+  let loaded = false;
   let failNext = scenario === "failure";
   return async (input, signal) => {
     if (process.env.NODE_ENV !== "development" && process.env.NODE_ENV !== "test")
@@ -29,11 +30,12 @@ export function createPreviewProvider(scenario: Scenario): OverviewProvider {
           signal.removeEventListener("abort", cancel);
           resolve();
         },
-        scenario === "slow" ? 5000 : 450,
+        scenario === "slow" ? 5000 : loaded ? 450 : 0,
       );
       signal.addEventListener("abort", cancel, { once: true });
     });
     signal.throwIfAborted();
+    loaded = true;
     if (failNext) {
       failNext = false;
       throw new Error("Synthetic overview failure");

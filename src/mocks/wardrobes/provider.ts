@@ -139,7 +139,7 @@ export function createWardrobeProvider(scenario: Scenario): WardrobeProvider {
   }
   async function read(signal: AbortSignal) {
     guard();
-    await delay(scenario === "slow" ? 5000 : 200, signal);
+    await delay(scenario === "slow" ? 5000 : 0, signal);
     signal.throwIfAborted();
   }
   return {

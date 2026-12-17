@@ -46,9 +46,13 @@ export function Preview({ kind }: { kind: Module }) {
 function Session({ kind, mode }: { kind: Module; mode: Scenario }) {
   const [p] = useState(() => (kind === "weather" ? weather(mode) : create(kind, mode)));
   const client = useQueryClient(),
-    busy = useIsFetching();
+    busy = useIsFetching(),
+    refreshing = useIsFetching({ predicate: (q) => q.state.data !== undefined });
   return (
     <>
+      <span className="sr-only" role="status">
+        {refreshing ? "Refreshing data" : ""}
+      </span>
       <PageHeader
         title={modules[kind].label}
         description={
@@ -64,7 +68,7 @@ function Session({ kind, mode }: { kind: Module; mode: Scenario }) {
             disabled={!!busy}
             onClick={() => void client.invalidateQueries()}
           >
-            <RefreshCw />
+            <RefreshCw className={refreshing ? "motion-safe:animate-spin" : undefined} />
             Refresh
           </Button>
         }
