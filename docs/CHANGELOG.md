@@ -81,3 +81,7 @@ Added short-panel navigation regression coverage and repeated warmed timings.
 ## Phase 11 · 2026-12-17
 
 Recorded the three-engine mock and disabled matrix and extended design system checks to 1920 px.
+
+## Phase 11.1 · 2026-12-17
+
+Added cache eviction and analytics cancellation tests and documented fixes and verification.
