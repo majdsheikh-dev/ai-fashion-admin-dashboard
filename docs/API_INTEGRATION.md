@@ -1,5 +1,7 @@
 # API integration
 
+See [integration readiness](BACKEND_INTEGRATION_READINESS.md) for proposed resource ownership, authorization and open decisions.
+
 **PROPOSED** applies to every contract and convention below until the backend team approves and implements it. No endpoint, authentication flow or response format exists yet. The initial page requires no transport or seed data.
 
 ## PROPOSED data flow
@@ -20,7 +22,7 @@
 
 ## Current guard
 
-`DASHBOARD_DATA_MODE` defaults to `disabled`. Only `development` and `test` can accept `mock`, which enables the local synthetic Overview, Users, Wardrobes and Operations previews. No real mode is accepted. Authentication and authorization remain separate backend responsibilities.
+`DASHBOARD_DATA_MODE` defaults to `disabled`. Only `development` and `test` can accept `mock`, which enables the local synthetic Overview, Users, Wardrobes, Operations and Administration previews. No real mode is accepted. Authentication and authorization remain separate backend responsibilities.
 
 ## PROPOSED Overview operations
 
